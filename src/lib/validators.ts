@@ -1,6 +1,15 @@
 import { z } from "zod";
 import { EVENT_TYPES } from "@/types/event";
 
+const httpImageUrlSchema = (label: string) =>
+  z
+    .string()
+    .trim()
+    .url(`Please enter a valid ${label} (https://...).`)
+    .refine((value) => /^https?:\/\//i.test(value), {
+      message: `${label} must start with http:// or https://.`,
+    });
+
 export const loginSchema = z.object({
   email: z.string().trim().email("Please enter a valid email address."),
   password: z.string().min(1, "Password is required."),
@@ -13,10 +22,7 @@ export const registerSchema = z.object({
     .min(2, "Name must be at least 2 characters.")
     .max(60, "Name must not exceed 60 characters."),
   email: z.string().trim().email("Please enter a valid email address."),
-  photoURL: z
-    .string()
-    .trim()
-    .url("Please enter a valid profile image URL (https://...)."),
+  photoURL: httpImageUrlSchema("profile image URL"),
   password: z
     .string()
     .min(6, "Password must be at least 6 characters long.")
@@ -38,10 +44,7 @@ export const eventFormSchema = z.object({
   eventType: z.enum(EVENT_TYPES, {
     errorMap: () => ({ message: "Please select a valid event type." }),
   }),
-  thumbnailUrl: z
-    .string()
-    .trim()
-    .url("Please enter a valid thumbnail image URL (https://...)."),
+  thumbnailUrl: httpImageUrlSchema("thumbnail image URL"),
   location: z
     .string()
     .trim()
@@ -70,8 +73,5 @@ export const profileUpdateSchema = z.object({
     .trim()
     .min(2, "Display name must be at least 2 characters.")
     .max(60, "Display name must not exceed 60 characters."),
-  photoURL: z
-    .string()
-    .trim()
-    .url("Please enter a valid profile image URL (https://...)."),
+  photoURL: httpImageUrlSchema("profile image URL"),
 });

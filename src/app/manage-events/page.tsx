@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Calendar, FolderKanban, MapPin, Pencil, Trash2 } from "lucide-react";
+import { Calendar, FolderKanban, MapPin, Pencil, Trash2, Users } from "lucide-react";
 import { toast } from "sonner";
 import { api } from "@/lib/api";
 import type { SocialEvent } from "@/types/event";
@@ -76,10 +76,10 @@ function ManageEventsContent() {
     <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
       <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <SectionHeader
-          eyebrow="Organizer Dashboard"
           title="Manage Your Events"
-          description="Update schedules, edit descriptions, or remove events you created. Only your own events appear here."
+          description="Edit details or delete events that you posted."
           align="left"
+          onCanvas
         />
         <Link
           href="/create-event"
@@ -94,7 +94,7 @@ function ManageEventsContent() {
           <EventsGridSkeleton count={3} />
         ) : events.length === 0 ? (
           <div className="surface-card rounded-3xl p-12 text-center">
-            <FolderKanban className="mx-auto h-10 w-10 text-teal-700" />
+            <FolderKanban className="mx-auto h-10 w-10 text-[#c2410c]" />
             <h3 className="mt-3 font-display text-lg font-semibold">
               You haven&apos;t created any events yet
             </h3>
@@ -125,15 +125,21 @@ function ManageEventsContent() {
                     alt={event.title}
                     className="h-full w-full object-cover"
                   />
-                  <span className="absolute left-3.5 top-3.5 rounded-full bg-teal-700 px-3 py-1 text-xs font-semibold text-white">
+                  <span className="absolute left-3.5 top-3.5 rounded-full bg-white px-3 py-1 text-[11px] font-extrabold text-[#ea580c] shadow-sm">
                     {event.eventType}
                   </span>
                 </div>
 
                 <div className="flex flex-1 flex-col p-5">
-                  <div className="flex items-center gap-2 text-xs font-medium text-stone-500">
-                    <Calendar className="h-3.5 w-3.5 text-teal-700" />
-                    <span>{formatEventDate(event.eventDate)}</span>
+                  <div className="flex items-center justify-between gap-2 text-xs font-medium text-stone-500">
+                    <span className="inline-flex items-center gap-1.5">
+                      <Calendar className="h-3.5 w-3.5 text-[#ea580c]" />
+                      <span>{formatEventDate(event.eventDate)}</span>
+                    </span>
+                    <span className="inline-flex items-center gap-1 font-semibold text-[#ea580c]">
+                      <Users className="h-3.5 w-3.5" />
+                      {event.participantCount ?? 0}
+                    </span>
                   </div>
 
                   <h3 className="mt-2 font-display line-clamp-2 text-lg font-semibold text-stone-900">
@@ -141,7 +147,7 @@ function ManageEventsContent() {
                   </h3>
 
                   <p className="mt-2 flex items-center gap-1.5 text-sm text-stone-600">
-                    <MapPin className="h-4 w-4 shrink-0 text-teal-700" />
+                    <MapPin className="h-4 w-4 shrink-0 text-[#c2410c]" />
                     <span className="truncate">{event.location}</span>
                   </p>
 

@@ -3,7 +3,7 @@
 import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { CalendarSearch, Search } from "lucide-react";
+import { CalendarSearch, Plus, Search } from "lucide-react";
 import { api } from "@/lib/api";
 import { EVENT_TYPES, type SocialEvent } from "@/types/event";
 import { EventCard } from "@/components/EventCard";
@@ -74,71 +74,97 @@ function UpcomingEventsContent() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-      <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+      <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
         <SectionHeader
-          eyebrow="Public Event Directory"
-          title="Upcoming Social Events"
-          description="Only active, future-dated community events are shown here. Filter by cause or search by neighborhood."
+          title="Upcoming Events"
+          description="Browse upcoming drives in your area. Past events are hidden automatically."
           align="left"
+          onCanvas
         />
         <Link
           href="/create-event"
           className={buttonVariants({ variant: "primary", size: "md" })}
         >
-          Host a New Event
+          <Plus className="h-4 w-4" />
+          <span>Host a New Event</span>
         </Link>
       </div>
 
-      <div className="surface-card mt-8 rounded-2xl p-4 sm:p-5">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <div className="relative flex-1 max-w-md">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
+      {/* Polished Filter Bar */}
+      <div className="surface-card mt-10 rounded-[24px] p-5 sm:p-6">
+        <div className="flex flex-col gap-3.5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="relative flex-1 sm:max-w-md">
+            <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
             <input
               type="search"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by title, neighborhood, or keyword..."
-              className="h-11 w-full rounded-xl border border-stone-300 bg-white pl-10 pr-4 text-sm text-stone-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-500/20"
+              className="h-11 w-full rounded-full border border-stone-200 bg-stone-50/70 pl-11 pr-4 text-sm text-[#0f172a] placeholder:text-stone-400 transition focus:border-[#ea580c] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ea580c]/15"
             />
           </div>
 
-          <div className="flex items-center gap-3">
-            <label
-              htmlFor="sort-order"
-              className="text-xs font-semibold uppercase tracking-wider text-stone-500"
+          <div className="flex shrink-0 items-center gap-2.5">
+            <span className="text-xs font-bold uppercase tracking-wider text-stone-500">
+              Sort
+            </span>
+            <div
+              className="inline-flex rounded-full border border-stone-200 bg-stone-100/80 p-1"
+              role="group"
+              aria-label="Sort events by date"
             >
-              Sort:
-            </label>
-            <select
-              id="sort-order"
-              value={sortOrder}
-              onChange={(e) =>
-                setSortOrder(e.target.value as "soonest" | "latest")
-              }
-              className="h-10 rounded-xl border border-stone-300 bg-white px-3 text-sm text-stone-900"
-            >
-              <option value="soonest">Soonest First</option>
-              <option value="latest">Furthest Date First</option>
-            </select>
+              <button
+                type="button"
+                onClick={() => setSortOrder("soonest")}
+                className={cn(
+                  "rounded-full px-3.5 py-1.5 text-xs font-bold transition-all cursor-pointer",
+                  sortOrder === "soonest"
+                    ? "bg-white text-[#ea580c] shadow-xs"
+                    : "text-stone-600 hover:text-stone-900"
+                )}
+              >
+                Soonest
+              </button>
+              <button
+                type="button"
+                onClick={() => setSortOrder("latest")}
+                className={cn(
+                  "rounded-full px-3.5 py-1.5 text-xs font-bold transition-all cursor-pointer",
+                  sortOrder === "latest"
+                    ? "bg-white text-[#ea580c] shadow-xs"
+                    : "text-stone-600 hover:text-stone-900"
+                )}
+              >
+                Latest
+              </button>
+            </div>
           </div>
         </div>
 
-        <div className="mt-4 flex flex-wrap gap-2">
-          {["All", ...EVENT_TYPES].map((type) => (
-            <button
-              key={type}
-              type="button"
-              onClick={() => setSelectedType(type)}
-              className={cn(
-                "rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer",
-                selectedType === type
-                  ? "bg-teal-700 text-white"
-                  : "bg-stone-100 text-stone-700 hover:bg-stone-200"
-              )}
-            >
-              {type}
-            </button>
-          ))}
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-stone-100 pt-4">
+          <div className="flex flex-wrap gap-2">
+            {["All", ...EVENT_TYPES].map((type) => (
+              <button
+                key={type}
+                type="button"
+                onClick={() => setSelectedType(type)}
+                className={cn(
+                  "rounded-full px-4 py-1.5 text-xs font-bold transition-all cursor-pointer",
+                  selectedType === type
+                    ? "bg-[#ea580c] text-white shadow-sm"
+                    : "border border-stone-200 bg-white text-stone-600 hover:border-[#ea580c]/30 hover:text-[#ea580c]"
+                )}
+              >
+                {type}
+              </button>
+            ))}
+          </div>
+
+          {!loading && !error ? (
+            <p className="text-xs font-semibold text-stone-500">
+              {events.length} {events.length === 1 ? "event" : "events"} found
+            </p>
+          ) : null}
         </div>
       </div>
 
@@ -146,17 +172,17 @@ function UpcomingEventsContent() {
         {loading ? (
           <EventsGridSkeleton count={6} />
         ) : error ? (
-          <div className="surface-card rounded-2xl p-10 text-center">
+          <div className="surface-card rounded-3xl p-10 text-center">
             <CalendarSearch className="mx-auto h-10 w-10 text-stone-400" />
-            <h3 className="mt-3 font-display text-lg font-semibold">
+            <h3 className="mt-3 font-display text-lg font-bold text-[#0f172a]">
               Unable to load events
             </h3>
             <p className="mt-1 text-sm text-stone-600">{error}</p>
           </div>
         ) : events.length === 0 ? (
-          <div className="surface-card rounded-2xl p-12 text-center">
-            <CalendarSearch className="mx-auto h-10 w-10 text-teal-700" />
-            <h3 className="mt-3 font-display text-lg font-semibold">
+          <div className="surface-card rounded-3xl p-12 text-center">
+            <CalendarSearch className="mx-auto h-10 w-10 text-[#ea580c]" />
+            <h3 className="mt-3 font-display text-lg font-bold text-[#0f172a]">
               No matching upcoming events found
             </h3>
             <p className="mt-1 text-sm text-stone-600">
@@ -164,7 +190,7 @@ function UpcomingEventsContent() {
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
             {events.map((event) => (
               <EventCard key={event._id} event={event} />
             ))}

@@ -8,11 +8,26 @@ function createAuth() {
   const hasGoogle =
     Boolean(process.env.GOOGLE_CLIENT_ID) &&
     Boolean(process.env.GOOGLE_CLIENT_SECRET);
+  const baseURL =
+    process.env.BETTER_AUTH_URL ||
+    process.env.NEXT_PUBLIC_APP_URL ||
+    "http://localhost:3000";
+  const trustedOrigins = Array.from(
+    new Set(
+      [
+        baseURL,
+        process.env.NEXT_PUBLIC_APP_URL,
+        process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : undefined,
+        "http://localhost:3000",
+      ].filter((origin): origin is string => Boolean(origin))
+    )
+  );
 
   return betterAuth({
     database: mongodbAdapter(db),
     secret: process.env.BETTER_AUTH_SECRET || process.env.JWT_SECRET,
-    baseURL: process.env.BETTER_AUTH_URL || process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000",
+    baseURL,
+    trustedOrigins,
     emailAndPassword: {
       enabled: true,
       requireEmailVerification: false,

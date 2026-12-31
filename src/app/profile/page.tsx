@@ -65,15 +65,15 @@ function ProfileContent() {
     photoURL ||
     `https://ui-avatars.com/api/?name=${encodeURIComponent(
       name || "User"
-    )}&background=0f766e&color=fff`;
+    )}&background=0f172a&color=fff`;
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-14 sm:px-6 lg:px-8">
       <SectionHeader
-        eyebrow="Account Settings"
-        title="Your Profile"
-        description="Review your account information and update your display name or profile picture."
+        title="Profile"
+        description="Update your display name and profile picture."
         align="left"
+        onCanvas
       />
 
       <div className="surface-card mt-8 rounded-3xl p-6 shadow-sm sm:p-8">
@@ -81,7 +81,7 @@ function ProfileContent() {
           <img
             src={avatarPreview}
             alt={name || "Profile preview"}
-            className="h-16 w-16 rounded-full object-cover ring-2 ring-teal-600/30"
+            className="h-16 w-16 rounded-full object-cover ring-2 ring-orange-500/30"
           />
           <div className="min-w-0">
             <p className="truncate font-display text-lg font-bold text-stone-900">
@@ -106,7 +106,7 @@ function ProfileContent() {
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="h-11 w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm text-stone-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-500/20"
+              className="h-11 w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm text-stone-900 focus:border-[#ea580c] focus:outline-none focus:ring-2 focus:ring-orange-500/20"
             />
             {errors.name ? (
               <p className="mt-1 text-xs text-rose-600">
@@ -127,7 +127,7 @@ function ProfileContent() {
               type="url"
               value={photoURL}
               onChange={(e) => setPhotoURL(e.target.value)}
-              className="h-11 w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm text-stone-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-500/20"
+              className="h-11 w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm text-stone-900 focus:border-[#ea580c] focus:outline-none focus:ring-2 focus:ring-orange-500/20"
             />
             {errors.photoURL ? (
               <p className="mt-1 text-xs text-rose-600">

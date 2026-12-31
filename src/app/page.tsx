@@ -2,11 +2,8 @@ import Link from "next/link";
 import {
   ArrowRight,
   CalendarPlus,
-  CheckCircle2,
-  Leaf,
-  MapPin,
+  Compass,
   ShieldCheck,
-  Sparkles,
   Users,
 } from "lucide-react";
 import { SectionHeader } from "@/components/SectionHeader";
@@ -17,54 +14,60 @@ import { buttonVariants } from "@/components/ui/Button";
 const FEATURES = [
   {
     icon: CalendarPlus,
-    title: "Launch Local Drives",
+    title: "Post local events",
     description:
-      "Publish cleanup, plantation, donation, or literacy events with future-date safeguards and instant community visibility.",
+      "Share cleanups, tree plantings, clothing drives, or study camps with the exact date, area, and meeting details.",
   },
   {
     icon: Users,
-    title: "One-Click Participation",
+    title: "Join with one click",
     description:
-      "Volunteers can inspect event details publicly and RSVP securely once signed in, tracking every joined event by date.",
+      "Check event details anytime. Sign in when you are ready to join and keep your upcoming dates in one list.",
   },
   {
     icon: ShieldCheck,
-    title: "Verified Organizer Control",
+    title: "Manage your own posts",
     description:
-      "JWT-protected APIs ensure only the original creator can update schedules or remove events from their dashboard.",
+      "Only the person who created an event can edit its schedule or delete it from the dashboard.",
   },
   {
-    icon: Leaf,
-    title: "Built for Measurable Impact",
+    icon: Compass,
+    title: "Focus on real neighborhoods",
     description:
-      "Filter drives by cause, monitor participant counts, and coordinate neighborhood efforts from Mirpur to Mohammadpur.",
+      "Filter by cause and search by area to find practical volunteer work across Dhaka and nearby communities.",
   },
 ];
 
 const GALLERY_ITEMS = [
   {
     src: "https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=900&q=80",
+    tag: "Donation",
     caption: "Winter Clothing Aid — Mirpur 10",
   },
   {
     src: "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=900&q=80",
-    caption: "Community Sapling Drive — Uttara",
+    tag: "Plantation",
+    caption: "Sapling Plantation — Uttara",
   },
   {
     src: "https://images.unsplash.com/photo-1618477461853-cf6ed80faba5?auto=format&fit=crop&w=900&q=80",
-    caption: "Lakeside Plastic Cleanup — Dhanmondi",
+    tag: "Cleanup",
+    caption: "Lakeside Cleanup — Dhanmondi",
   },
   {
     src: "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=900&q=80",
-    caption: "Blanket Relief Team — Mohammadpur",
+    tag: "Relief",
+    caption: "Blanket Drive — Mohammadpur",
   },
   {
-    src: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=80",
-    caption: "Weekend Youth Literacy — Banani",
+    src: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=80",
+    tag: "Education",
+    caption: "Weekend Reading Circle — Korail",
   },
   {
     src: "https://images.unsplash.com/photo-1593113630400-ea4288922497?auto=format&fit=crop&w=900&q=80",
-    caption: "Community Meal Distribution — Farmgate",
+    tag: "Food Drive",
+    caption: "Meal Box Distribution — Farmgate",
   },
 ];
 
@@ -72,28 +75,27 @@ export default function HomePage() {
   return (
     <div>
       {/* Hero Banner */}
-      <section className="relative overflow-hidden border-b border-stone-200/80">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-24">
+      <section className="border-b border-slate-200 dark:border-slate-800">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-20">
           <div className="space-y-6 lg:col-span-6">
-            <span className="inline-flex items-center gap-2 rounded-full bg-amber-100 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-amber-900">
-              <Sparkles className="h-3.5 w-3.5" />
-              Community-Driven Social Action
-            </span>
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#c2410c] dark:text-sky-400">
+              Dhaka Community Events
+            </p>
 
-            <h1 className="font-display text-4xl font-extrabold leading-[1.12] tracking-tight text-stone-900 sm:text-5xl">
-              Turn neighborhood care into{" "}
-              <span className="text-teal-700">
-                organized local impact
+            <h1 className="font-display text-4xl font-extrabold leading-[1.08] tracking-tight text-[#0f172a] dark:text-slate-50 sm:text-5xl">
+              Find and join local{" "}
+              <span className="text-[#ea580c] dark:text-orange-400">
+                social service events
               </span>
             </h1>
 
-            <p className="max-w-xl text-base leading-relaxed text-stone-600 sm:text-lg">
-              CivicBridge empowers citizens to launch, discover, and join social
-              development events—from winter blanket distributions in Mohammadpur
-              to lakeside cleanups and urban tree plantations.
+            <p className="max-w-xl text-base leading-relaxed text-[#475569] dark:text-slate-300 sm:text-lg">
+              A simple place for neighbors to organize weekend cleanups, winter
+              blanket drives, tree plantations, and school book camps around the
+              city.
             </p>
 
-            <div className="flex flex-wrap items-center gap-4 pt-2">
+            <div className="flex flex-wrap items-center gap-3.5 pt-1">
               <Link
                 href="/upcoming-events"
                 className={buttonVariants({ variant: "primary", size: "lg" })}
@@ -105,68 +107,54 @@ export default function HomePage() {
                 href="/create-event"
                 className={buttonVariants({ variant: "outline", size: "lg" })}
               >
-                Organize a Drive
+                Create an Event
               </Link>
             </div>
 
-            <div className="grid grid-cols-3 gap-4 border-t border-stone-200 pt-6">
+            <div className="grid grid-cols-3 gap-4 border-t border-slate-200 pt-6 dark:border-slate-800">
               <div>
-                <p className="font-display text-2xl font-bold text-stone-900">
-                  140+
+                <p className="font-display text-2xl font-extrabold text-[#0f172a] dark:text-slate-50">
+                  32
                 </p>
-                <p className="text-xs text-stone-500">
-                  Local Drives Hosted
+                <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                  Drives hosted
                 </p>
               </div>
               <div>
-                <p className="font-display text-2xl font-bold text-stone-900">
-                  4,800+
+                <p className="font-display text-2xl font-extrabold text-[#0f172a] dark:text-slate-50">
+                  410+
                 </p>
-                <p className="text-xs text-stone-500">
-                  Active Volunteers
+                <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                  Local volunteers
                 </p>
               </div>
               <div>
-                <p className="font-display text-2xl font-bold text-stone-900">
-                  24
+                <p className="font-display text-2xl font-extrabold text-[#0f172a] dark:text-slate-50">
+                  8
                 </p>
-                <p className="text-xs text-stone-500">
-                  City Neighborhoods
+                <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                  Areas in Dhaka
                 </p>
               </div>
             </div>
           </div>
 
           <div className="lg:col-span-6">
-            <div className="relative">
-              <div className="overflow-hidden rounded-3xl border border-stone-200 shadow-xl">
-                <img
-                  src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=1200&q=80"
-                  alt="Volunteers collaborating during a community service event"
-                  className="aspect-[16/11] w-full object-cover"
-                />
-              </div>
-
-              <div className="surface-card mt-4 flex items-center justify-between gap-4 rounded-2xl p-4 shadow-md sm:absolute sm:-bottom-6 sm:left-6 sm:right-6 sm:mt-0">
-                <div className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
-                    <CheckCircle2 className="h-5 w-5" />
-                  </span>
-                  <div>
-                    <p className="text-sm font-semibold text-stone-900">
-                      Winter Clothes Distribution
-                    </p>
-                    <p className="flex items-center gap-1 text-xs text-stone-500">
-                      <MapPin className="h-3 w-3" />
-                      Mirpur 10, Dhaka &bull; Open for Volunteers
-                    </p>
-                  </div>
-                </div>
+            <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-lg dark:border-slate-700">
+              <img
+                src="https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=1200&q=80"
+                alt="Smiling children supported during a local community drive"
+                className="aspect-[16/11] w-full object-cover"
+              />
+              <div className="flex items-center justify-between gap-4 border-t border-slate-100 px-5 py-3.5 text-sm">
+                <p className="truncate font-semibold text-[#0f172a]">
+                  Next drive: Winter Clothes Distribution, Mirpur 10
+                </p>
                 <Link
                   href="/upcoming-events"
-                  className="shrink-0 text-xs font-semibold text-teal-700 hover:underline"
+                  className="shrink-0 whitespace-nowrap font-bold text-[#ea580c] hover:underline"
                 >
-                  Join now &rarr;
+                  View all &rarr;
                 </Link>
               </div>
             </div>
@@ -174,13 +162,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Feature Section */}
-      <section className="surface-muted border-b border-stone-200/70 py-20">
+      {/* Features Section */}
+      <section className="surface-muted border-b border-slate-200 py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
-            eyebrow="Why CivicBridge"
-            title="Designed for effortless civic coordination"
-            description="Everything organizers and volunteers need to schedule verified initiatives, manage participation, and build stronger local communities."
+            eyebrow="How it works"
+            title="Simple tools for organizing together"
+            description="Create a listing, invite neighbors, and keep track of every drive you plan to attend."
           />
 
           <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -189,15 +177,15 @@ export default function HomePage() {
               return (
                 <div
                   key={feature.title}
-                  className="surface-card flex h-full flex-col rounded-2xl p-6 shadow-xs transition hover:-translate-y-0.5 hover:shadow-md"
+                  className="surface-card flex h-full flex-col rounded-xl p-6 transition hover:-translate-y-0.5 hover:shadow-md"
                 >
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-orange-50 text-[#ea580c]">
                     <Icon className="h-5 w-5" />
                   </div>
-                  <h3 className="mt-5 font-display text-lg font-semibold text-stone-900">
+                  <h3 className="mt-5 font-display text-lg font-bold text-[#0f172a]">
                     {feature.title}
                   </h3>
-                  <p className="mt-2.5 flex-1 text-sm leading-relaxed text-stone-600">
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-[#475569]">
                     {feature.description}
                   </p>
                 </div>
@@ -211,30 +199,36 @@ export default function HomePage() {
       <RecentEventsSection />
 
       {/* Community Service Gallery (Static) */}
-      <section className="surface-muted border-y border-stone-200/70 py-20">
+      <section className="surface-muted border-y border-slate-200 py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
-            eyebrow="Community Moments"
-            title="Action across neighborhoods"
-            description="Snapshots from volunteer cleanups, sapling drives, winter relief camps, and youth education circles."
+            eyebrow="Photo gallery"
+            title="Recent community work"
+            description="Photos from past cleanups, clothing drives, sapling plantings, and reading camps."
           />
 
           <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {GALLERY_ITEMS.map((item) => (
               <figure
                 key={item.caption}
-                className="surface-card group overflow-hidden rounded-2xl shadow-xs"
+                className="group relative overflow-hidden rounded-xl bg-slate-900 shadow-sm"
               >
                 <div className="aspect-[16/10] w-full overflow-hidden">
                   <img
                     src={item.src}
                     alt={item.caption}
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                     loading="lazy"
                   />
                 </div>
-                <figcaption className="px-4 py-3 text-sm font-medium text-stone-700">
-                  {item.caption}
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/15 to-transparent" />
+                <figcaption className="absolute bottom-0 left-0 right-0 p-4 text-white">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-orange-300">
+                    {item.tag}
+                  </span>
+                  <p className="mt-0.5 font-display text-base font-bold leading-snug">
+                    {item.caption}
+                  </p>
                 </figcaption>
               </figure>
             ))}

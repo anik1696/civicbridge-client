@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { MailCheck } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/Button";
 
@@ -14,46 +14,45 @@ export function NewsletterSection() {
       toast.error("Please enter a valid email address.");
       return;
     }
-    toast.success("Thank you for joining the CivicBridge community digest.");
+    toast.success("Subscribed! We will send you upcoming event updates.");
     setEmail("");
   }
 
   return (
     <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
-      <div className="relative overflow-hidden rounded-3xl bg-teal-800 px-6 py-12 text-white shadow-lg sm:px-12 sm:py-16">
-        <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-amber-400/20 blur-3xl" />
-        <div className="absolute -bottom-20 -left-16 h-64 w-64 rounded-full bg-teal-400/20 blur-3xl" />
-
-        <div className="relative grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-          <div className="space-y-3 lg:col-span-7">
-            <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-amber-200">
-              <MailCheck className="h-3.5 w-3.5" />
-              Weekly Impact Dispatch
-            </span>
-            <h2 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
-              Never miss a neighborhood drive near you
+      <div className="rounded-2xl border border-slate-800 bg-[#0b1120] px-6 py-12 text-white shadow-lg sm:px-12 sm:py-14">
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+          <div className="space-y-3 lg:col-span-6">
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-sky-400">
+              Event updates
+            </p>
+            <h2 className="font-display text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl">
+              Get weekly updates on upcoming drives
             </h2>
-            <p className="max-w-xl text-sm leading-relaxed text-teal-100 sm:text-base">
-              Receive curated Friday updates on weekend cleanups, winter clothing
-              distributions, tree plantations, and volunteer openings across your city.
+            <p className="max-w-lg text-sm leading-relaxed text-slate-300 sm:text-base">
+              Leave your email to hear about weekend cleanups, blanket drives,
+              and volunteer openings around Dhaka.
             </p>
           </div>
 
-          <form
-            onSubmit={handleSubscribe}
-            className="flex flex-col gap-3 sm:flex-row lg:col-span-5"
-          >
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="Enter your email address"
-              aria-label="Email address for newsletter"
-              className="h-12 flex-1 rounded-xl border border-white/25 bg-white/10 px-4 text-sm text-white placeholder:text-teal-100/70 focus:border-amber-300 focus:outline-none focus:ring-2 focus:ring-amber-300/40"
-            />
-            <Button type="submit" variant="secondary" size="lg">
-              Subscribe
-            </Button>
+          <form onSubmit={handleSubscribe} className="lg:col-span-6">
+            <div className="flex flex-col gap-3 rounded-xl border border-slate-700 bg-slate-900/90 p-2 sm:flex-row">
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="you@example.com"
+                aria-label="Email address for newsletter"
+                className="h-11 flex-1 rounded-lg bg-transparent px-4 text-sm text-white placeholder:text-slate-400 focus:outline-none"
+              />
+              <Button type="submit" variant="primary" size="md">
+                <span>Subscribe</span>
+                <ArrowRight className="h-4 w-4" />
+              </Button>
+            </div>
+            <p className="mt-2.5 pl-1 text-xs text-slate-400">
+              Only event announcements. No spam.
+            </p>
           </form>
         </div>
       </div>

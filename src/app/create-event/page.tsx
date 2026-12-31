@@ -25,10 +25,10 @@ function CreateEventContent() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6 lg:px-8">
       <SectionHeader
-        eyebrow="Organizer Studio"
-        title="Create a Social Service Event"
-        description="Schedule a neighborhood cleanup, tree plantation, or aid distribution. Only future dates are accepted."
+        title="Create an Event"
+        description="Add a future-dated cleanup, plantation, or donation drive for your area."
         align="left"
+        onCanvas
       />
 
       <div className="surface-card mt-8 rounded-3xl p-6 shadow-sm sm:p-8">

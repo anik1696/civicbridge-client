@@ -17,22 +17,22 @@ function XBrandIcon({ className }: { className?: string }) {
 
 export function Footer() {
   return (
-    <footer className="border-t border-stone-200 bg-[#f3f1eb] text-stone-700">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <footer className="border-t border-slate-800 bg-[#0b1120] text-slate-300">
+      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-4">
-            <BrandLogo />
-            <p className="text-sm leading-relaxed text-stone-600">
+            <BrandLogo tone="light" />
+            <p className="text-sm leading-relaxed text-slate-400">
               A community-driven social development platform connecting local
-              volunteers, organizers, and neighbors for meaningful civic action.
+              volunteers, organizers, and neighbors for lasting civic impact.
             </p>
-            <div className="flex items-center gap-3 pt-1">
+            <div className="flex items-center gap-2.5 pt-2">
               <a
                 href="https://x.com"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Follow CivicBridge on X"
-                className="flex h-9 w-9 items-center justify-center rounded-xl border border-stone-300 bg-white text-stone-700 transition hover:border-teal-700 hover:text-teal-700"
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-700 bg-slate-800/70 text-slate-200 transition hover:border-[#ea580c] hover:bg-[#ea580c] hover:text-white"
               >
                 <XBrandIcon className="h-4 w-4" />
               </a>
@@ -41,7 +41,7 @@ export function Footer() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Follow CivicBridge on Facebook"
-                className="flex h-9 w-9 items-center justify-center rounded-xl border border-stone-300 bg-white text-stone-700 transition hover:border-teal-700 hover:text-teal-700"
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-700 bg-slate-800/70 text-slate-200 transition hover:border-[#ea580c] hover:bg-[#ea580c] hover:text-white"
               >
                 <Facebook className="h-4 w-4" />
               </a>
@@ -50,7 +50,7 @@ export function Footer() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Follow CivicBridge on Instagram"
-                className="flex h-9 w-9 items-center justify-center rounded-xl border border-stone-300 bg-white text-stone-700 transition hover:border-teal-700 hover:text-teal-700"
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-700 bg-slate-800/70 text-slate-200 transition hover:border-[#ea580c] hover:bg-[#ea580c] hover:text-white"
               >
                 <Instagram className="h-4 w-4" />
               </a>
@@ -59,7 +59,7 @@ export function Footer() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Follow CivicBridge on LinkedIn"
-                className="flex h-9 w-9 items-center justify-center rounded-xl border border-stone-300 bg-white text-stone-700 transition hover:border-teal-700 hover:text-teal-700"
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-700 bg-slate-800/70 text-slate-200 transition hover:border-[#ea580c] hover:bg-[#ea580c] hover:text-white"
               >
                 <Linkedin className="h-4 w-4" />
               </a>
@@ -67,19 +67,19 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-stone-900">
+            <h3 className="font-display text-xs font-bold uppercase tracking-[0.14em] text-sky-400">
               Platform
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <ul className="mt-4 space-y-2.5 text-sm text-slate-300">
               <li>
-                <Link href="/" className="hover:text-teal-700">
+                <Link href="/" className="transition hover:text-white">
                   Home
                 </Link>
               </li>
               <li>
                 <Link
                   href="/upcoming-events"
-                  className="hover:text-teal-700"
+                  className="transition hover:text-white"
                 >
                   Upcoming Events
                 </Link>
@@ -87,7 +87,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/create-event"
-                  className="hover:text-teal-700"
+                  className="transition hover:text-white"
                 >
                   Create an Event
                 </Link>
@@ -95,7 +95,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/joined-events"
-                  className="hover:text-teal-700"
+                  className="transition hover:text-white"
                 >
                   Joined Events
                 </Link>
@@ -104,10 +104,10 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-stone-900">
+            <h3 className="font-display text-xs font-bold uppercase tracking-[0.14em] text-sky-400">
               Focus Areas
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <ul className="mt-4 space-y-2.5 text-sm text-slate-300">
               <li>Neighborhood Cleanup Drives</li>
               <li>Urban Tree Plantation</li>
               <li>Winter Clothing &amp; Blanket Aid</li>
@@ -116,27 +116,27 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-stone-900">
+            <h3 className="font-display text-xs font-bold uppercase tracking-[0.14em] text-sky-400">
               Community Hub
             </h3>
-            <ul className="mt-4 space-y-3 text-sm">
+            <ul className="mt-4 space-y-3 text-sm text-slate-300">
               <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-teal-700" />
-                <span>Road 12, Dhanmondi, Dhaka 1209, Bangladesh</span>
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-orange-400" />
+                <span>Dhanmondi 27, Dhaka 1209, Bangladesh</span>
               </li>
               <li className="flex items-center gap-2.5">
-                <Mail className="h-4 w-4 shrink-0 text-teal-700" />
-                <span>hello@civicbridge.org</span>
+                <Mail className="h-4 w-4 shrink-0 text-orange-400" />
+                <span>support@civicbridge.org.bd</span>
               </li>
               <li className="flex items-center gap-2.5">
-                <Phone className="h-4 w-4 shrink-0 text-teal-700" />
-                <span>+880 1700-000148</span>
+                <Phone className="h-4 w-4 shrink-0 text-orange-400" />
+                <span>+880 1712-458930</span>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-stone-300/70 pt-6 text-xs text-stone-500 sm:flex-row">
+        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-slate-800 pt-6 text-xs text-slate-400 sm:flex-row">
           <p>&copy; {new Date().getFullYear()} CivicBridge. Built for local community impact.</p>
           <p>Empowering neighborhoods across Bangladesh.</p>
         </div>

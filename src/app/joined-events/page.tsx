@@ -64,10 +64,10 @@ function JoinedEventsContent() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
       <SectionHeader
-        eyebrow="Volunteer Schedule"
-        title="Your Joined Events"
-        description="Every social service event you have RSVP'd to, sorted chronologically by event date."
+        title="Joined Events"
+        description="Events you have joined, sorted by date."
         align="left"
+        onCanvas
       />
 
       <div className="mt-10">
@@ -75,7 +75,7 @@ function JoinedEventsContent() {
           <EventsGridSkeleton count={3} />
         ) : records.length === 0 ? (
           <div className="surface-card rounded-3xl p-12 text-center">
-            <CalendarCheck className="mx-auto h-10 w-10 text-teal-700" />
+            <CalendarCheck className="mx-auto h-10 w-10 text-[#c2410c]" />
             <h3 className="mt-3 font-display text-lg font-semibold">
               No joined events yet
             </h3>
@@ -109,14 +109,14 @@ function JoinedEventsContent() {
                       alt={ev.title}
                       className="h-full w-full object-cover"
                     />
-                    <span className="absolute left-3.5 top-3.5 rounded-full bg-amber-600 px-3 py-1 text-xs font-semibold text-white">
+                    <span className="absolute left-3.5 top-3.5 rounded-full bg-white px-3 py-1 text-[11px] font-extrabold text-[#0369a1] shadow-sm">
                       {ev.eventType}
                     </span>
                   </div>
 
                   <div className="flex flex-1 flex-col p-5">
                     <div className="flex items-center gap-2 text-xs font-medium text-stone-500">
-                      <Calendar className="h-3.5 w-3.5 text-teal-700" />
+                      <Calendar className="h-3.5 w-3.5 text-[#c2410c]" />
                       <span>{formatEventDate(ev.eventDate)}</span>
                     </div>
 
@@ -125,7 +125,7 @@ function JoinedEventsContent() {
                     </h3>
 
                     <p className="mt-2 flex items-center gap-1.5 text-sm text-stone-600">
-                      <MapPin className="h-4 w-4 shrink-0 text-teal-700" />
+                      <MapPin className="h-4 w-4 shrink-0 text-[#c2410c]" />
                       <span className="truncate">{ev.location}</span>
                     </p>
 

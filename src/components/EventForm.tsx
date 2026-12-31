@@ -96,7 +96,7 @@ export function EventForm({
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           placeholder="Winter Clothes Distribution – Mirpur 10, Dhaka"
-          className="h-11 w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm text-stone-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-500/20"
+          className="h-11 w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm text-stone-900 focus:border-[#ea580c] focus:outline-none focus:ring-2 focus:ring-orange-500/20"
         />
         {errors.title ? (
           <p className="mt-1 text-xs text-rose-600">
@@ -117,7 +117,7 @@ export function EventForm({
             id="event-type"
             value={eventType}
             onChange={(e) => setEventType(e.target.value as EventType)}
-            className="h-11 w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm text-stone-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-500/20"
+            className="h-11 w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm text-stone-900 focus:border-[#ea580c] focus:outline-none focus:ring-2 focus:ring-orange-500/20"
           >
             {EVENT_TYPES.map((type) => (
               <option key={type} value={type}>
@@ -147,7 +147,7 @@ export function EventForm({
               min={minDate}
               value={eventDate}
               onChange={(e) => setEventDate(e.target.value)}
-              className="h-11 w-full rounded-xl border border-stone-300 bg-white pl-10 pr-3.5 text-sm text-stone-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-500/20"
+              className="h-11 w-full rounded-xl border border-stone-300 bg-white pl-10 pr-3.5 text-sm text-stone-900 focus:border-[#ea580c] focus:outline-none focus:ring-2 focus:ring-orange-500/20"
             />
           </div>
           {errors.eventDate ? (
@@ -173,7 +173,7 @@ export function EventForm({
             value={location}
             onChange={(e) => setLocation(e.target.value)}
             placeholder="Mohammadpur Town Hall, Dhaka"
-            className="h-11 w-full rounded-xl border border-stone-300 bg-white pl-10 pr-3.5 text-sm text-stone-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-500/20"
+            className="h-11 w-full rounded-xl border border-stone-300 bg-white pl-10 pr-3.5 text-sm text-stone-900 focus:border-[#ea580c] focus:outline-none focus:ring-2 focus:ring-orange-500/20"
           />
         </div>
         {errors.location ? (
@@ -198,7 +198,7 @@ export function EventForm({
             value={thumbnailUrl}
             onChange={(e) => setThumbnailUrl(e.target.value)}
             placeholder="https://images.unsplash.com/photo-..."
-            className="h-11 w-full rounded-xl border border-stone-300 bg-white pl-10 pr-3.5 text-sm text-stone-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-500/20"
+            className="h-11 w-full rounded-xl border border-stone-300 bg-white pl-10 pr-3.5 text-sm text-stone-900 focus:border-[#ea580c] focus:outline-none focus:ring-2 focus:ring-orange-500/20"
           />
         </div>
         {errors.thumbnailUrl ? (
@@ -230,7 +230,7 @@ export function EventForm({
           value={description}
           onChange={(e) => setDescription(e.target.value)}
           placeholder="Describe the community goal, meeting point, items volunteers should bring, and expected impact..."
-          className="w-full rounded-xl border border-stone-300 bg-white p-3.5 text-sm text-stone-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-500/20"
+          className="w-full rounded-xl border border-stone-300 bg-white p-3.5 text-sm text-stone-900 focus:border-[#ea580c] focus:outline-none focus:ring-2 focus:ring-orange-500/20"
         />
         {errors.description ? (
           <p className="mt-1 text-xs text-rose-600">

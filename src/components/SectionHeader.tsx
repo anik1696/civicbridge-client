@@ -5,6 +5,7 @@ interface SectionHeaderProps {
   title: string;
   description?: string;
   align?: "left" | "center";
+  onCanvas?: boolean;
   className?: string;
 }
 
@@ -13,24 +14,46 @@ export function SectionHeader({
   title,
   description,
   align = "center",
+  onCanvas = false,
   className,
 }: SectionHeaderProps) {
   return (
     <div
       className={cn(
-        "max-w-2xl space-y-3",
+        "max-w-2xl space-y-2.5",
         align === "center" ? "mx-auto text-center" : "text-left",
         className
       )}
     >
       {eyebrow ? (
-        <p className="inline-flex items-center rounded-full bg-teal-50 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-teal-800">
+        <p
+          className={cn(
+            "text-xs font-bold uppercase tracking-[0.14em]",
+            onCanvas
+              ? "text-[#c2410c] dark:text-sky-400"
+              : "text-[#c2410c]"
+          )}
+        >
           {eyebrow}
         </p>
       ) : null}
-      <h2 className="section-heading">{title}</h2>
+      <h2
+        className={cn(
+          "section-heading",
+          onCanvas ? "text-[#0f172a] dark:text-slate-50" : "text-[#0f172a]"
+        )}
+      >
+        {title}
+      </h2>
       {description ? (
-        <p className="text-base leading-relaxed text-stone-600">
+        <p
+          className={cn(
+            "text-base leading-relaxed",
+            onCanvas
+              ? "text-slate-600 dark:text-slate-300"
+              : "text-[#475569]"
+          )}
+        >
           {description}
         </p>
       ) : null}

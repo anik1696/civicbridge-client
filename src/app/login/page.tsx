@@ -85,14 +85,15 @@ function LoginForm() {
   }
 
   return (
-    <div className="mx-auto flex max-w-md flex-col justify-center px-4 py-16 sm:px-6">
-      <div className="surface-card rounded-3xl p-8 shadow-sm">
+    <div className="flex min-h-[calc(100vh-140px)] flex-col justify-center px-4 py-14 sm:px-6">
+      <div className="mx-auto w-full max-w-md">
+      <div className="surface-card rounded-3xl p-8 sm:p-9">
         <div className="space-y-2 text-center">
-          <h1 className="font-display text-2xl font-bold text-stone-900">
-            Welcome back
+          <h1 className="font-display text-2xl font-bold tracking-tight text-[#0f172a]">
+            Sign in
           </h1>
-          <p className="text-sm text-stone-600">
-            Sign in to create, join, and manage community service events.
+          <p className="text-sm text-[#475569]">
+            Log in to post events or join drives near you.
           </p>
         </div>
 
@@ -110,7 +111,7 @@ function LoginForm() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
-              className="h-11 w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm text-stone-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-500/20"
+              className="h-11 w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm text-stone-900 focus:border-[#ea580c] focus:outline-none focus:ring-2 focus:ring-orange-500/20"
             />
             {errors.email ? (
               <p className="mt-1 text-xs text-rose-600">
@@ -133,7 +134,7 @@ function LoginForm() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter your password"
-                className="h-11 w-full rounded-xl border border-stone-300 bg-white px-3.5 pr-10 text-sm text-stone-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-500/20"
+                className="h-11 w-full rounded-xl border border-stone-300 bg-white px-3.5 pr-10 text-sm text-stone-900 focus:border-[#ea580c] focus:outline-none focus:ring-2 focus:ring-orange-500/20"
               />
               <button
                 type="button"
@@ -205,11 +206,12 @@ function LoginForm() {
           Don&apos;t have an account?{" "}
           <Link
             href="/register"
-            className="font-semibold text-teal-700 hover:underline"
+            className="font-bold text-[#ea580c] hover:underline"
           >
             Register
           </Link>
         </p>
+      </div>
       </div>
     </div>
   );

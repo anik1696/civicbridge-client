@@ -41,13 +41,13 @@ export function RecentEventsSection() {
   }, []);
 
   return (
-    <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+    <section className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
       <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
         <SectionHeader
-          eyebrow="Live Community Calendar"
           title="Recent Upcoming Events"
-          description="Explore the next six community drives scheduled by local organizers. Join an initiative near you or launch your own."
+          description="The next six upcoming drives posted by community organizers."
           align="left"
+          onCanvas
         />
         <Link
           href="/upcoming-events"
@@ -58,23 +58,21 @@ export function RecentEventsSection() {
         </Link>
       </div>
 
-      <div className="mt-10">
+      <div className="mt-12">
         {loading ? (
           <EventsGridSkeleton count={6} />
         ) : error ? (
-          <div className="surface-card rounded-2xl p-10 text-center">
+          <div className="surface-card rounded-3xl p-10 text-center">
             <CalendarX2 className="mx-auto h-10 w-10 text-stone-400" />
-            <h3 className="mt-3 font-display text-lg font-semibold">
+            <h3 className="mt-3 font-display text-lg font-bold text-[#0f172a]">
               Unable to reach the events server
             </h3>
-            <p className="mt-1.5 text-sm text-stone-600">
-              {error}
-            </p>
+            <p className="mt-1.5 text-sm text-stone-600">{error}</p>
           </div>
         ) : events.length === 0 ? (
-          <div className="surface-card rounded-2xl p-10 text-center">
-            <CalendarX2 className="mx-auto h-10 w-10 text-teal-700" />
-            <h3 className="mt-3 font-display text-lg font-semibold">
+          <div className="surface-card rounded-3xl p-10 text-center">
+            <CalendarX2 className="mx-auto h-10 w-10 text-[#ea580c]" />
+            <h3 className="mt-3 font-display text-lg font-bold text-[#0f172a]">
               No upcoming events scheduled yet
             </h3>
             <p className="mt-1.5 text-sm text-stone-600">
@@ -92,7 +90,7 @@ export function RecentEventsSection() {
             </Link>
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
             {events.map((event) => (
               <EventCard key={event._id} event={event} />
             ))}
